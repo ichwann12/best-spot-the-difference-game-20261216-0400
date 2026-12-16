@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Peaks Observatory — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Twin Peaks Observatory</h1>
+      <p class="tag">Two pictures. A handful of quiet lies. Find them all.</p>
+    </div>
+    <div class="stats" role="status" aria-live="polite">
+      <div class="stat"><span class="label">Remaining</span><strong id="remaining">7</strong></div>
+      <div class="stat"><span class="label">Found</span><strong id="foundCount">0 / 7</strong></div>
+      <div class="stat"><span class="label">Time</span><strong id="clock">3:00</strong></div>
+      <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="label">Streak</span><strong id="streak">×1</strong></div>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Levels">
+    <button data-level="0" class="levelBtn active">1 · Alpine Observatory</button>
+    <button data-level="1" class="levelBtn">2 · Caravan Dusk</button>
+    <button data-level="2" class="levelBtn">3 · Clockmaker's Tower</button>
+    <span class="spacer"></span>
+    <button id="hintBtn" title="Hint (H)">Hint · <span id="hintsLeft">3</span></button>
+    <button id="lensBtn" title="Magnifier (M)">Magnifier</button>
+    <button id="restartBtn" title="Restart level (R)">Restart</button>
+  </nav>
+
+  <section id="stage">
+    <figure class="panelWrap">
+      <canvas id="leftPanel" width="600" height="450"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panelWrap">
+      <canvas id="rightPanel" width="600" height="450"></canvas>
+      <figcaption>The twin — click a difference in either picture</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <h2 id="overlayTitle">Level complete</h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn">Next level</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="help">
+    <span id="dots" aria-hidden="true"></span>
+    <p>Mouse: click a difference · Arrow keys + Enter: keyboard hunt · H hint · M magnifier · R restart · Wrong clicks cost 5 seconds.</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
